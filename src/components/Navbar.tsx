@@ -59,15 +59,15 @@ export default function Navbar({ organizationName, userEmail, onLogout }: Navbar
     <AppBar position="fixed" sx={{ backgroundColor: '#D6E4F0', color: '#111827', boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1)', zIndex: (theme) => theme.zIndex.drawer + 1 }}>
       <Toolbar sx={{ minHeight: '48px !important', py: 0.5 }}>
         <Business sx={{ mr: 1, fontSize: '1.2rem', color: '#111827' }} />
-        <Typography variant="h6" component="div" sx={{ flexGrow: 1, fontSize: '1rem', fontWeight: 600, color: '#111827' }}>
+        <Typography variant="h6" component="div" className="handwriting" sx={{ flexGrow: 1, fontSize: '1rem', fontWeight: 600, color: '#111827' }}>
           Carescribe Usage Dashboard
         </Typography>
         <Box sx={{ display: 'flex', alignItems: 'center', mr: 1 }}>
-          <Typography variant="body2" sx={{ mr: 1, fontSize: '0.8rem' }}>
+          <Typography variant="body2" className="typewriter" sx={{ mr: 1, fontSize: '0.8rem' }}>
             {organizationName}
           </Typography>
           {userEmail && (
-            <Typography variant="body2" sx={{ mr: 1, opacity: 0.8, fontSize: '0.75rem' }}>
+            <Typography variant="body2" className="typewriter" sx={{ mr: 1, opacity: 0.8, fontSize: '0.75rem' }}>
               ({userEmail})
             </Typography>
           )}

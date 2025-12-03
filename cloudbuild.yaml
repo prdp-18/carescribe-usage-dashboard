@@ -5,7 +5,7 @@ steps:
       [
         "build",
         "-t",
-        "us-central1-docker.pkg.dev/centered-cursor-392711/medscribe-app/usagedashboard/fr:0.3",
+        "us-central1-docker.pkg.dev/centered-cursor-392711/medscribe-app/usagedashboard/fr:0.5",
         ".",
       ]
 
@@ -18,7 +18,7 @@ steps:
     args:
       [
         "push",
-        "us-central1-docker.pkg.dev/centered-cursor-392711/medscribe-app/usagedashboard/fr:0.3",
+        "us-central1-docker.pkg.dev/centered-cursor-392711/medscribe-app/usagedashboard/fr:0.5",
       ]
 
 logsBucket: 'gs://medscribe-build-scratchpad/logs'

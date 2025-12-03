@@ -2,7 +2,6 @@ import { useEffect, useState, useMemo } from 'react'
 import {
   Container,
   Grid,
-  Paper,
   Typography,
   Box,
   CircularProgress,
@@ -20,6 +19,7 @@ import {
   AttachMoney,
   People,
   Memory,
+  Search,
 } from '@mui/icons-material'
 import { format, subMonths, startOfDay, endOfDay, parseISO } from 'date-fns'
 import { useAuth } from '../contexts/AuthContext'
@@ -27,6 +27,7 @@ import Navbar from '../components/Navbar'
 import StatCard from '../components/StatCard'
 import UsageGraph from '../components/UsageGraph'
 import DoctorTable from '../components/DoctorTable'
+import ClipboardPaper from '../components/ClipboardPaper'
 import {
   getDashboardData,
 } from '../services/api'
@@ -54,23 +55,11 @@ export default function DashboardPage() {
   const [doctorMonthlyData, setDoctorMonthlyData] = useState<DoctorUsage[]>([])
   const [doctorDailyData, setDoctorDailyData] = useState<DoctorUsage[]>([])
 
-  // Debounce data loading to prevent multiple rapid reloads
+  // Load data only on initial mount or when organizationId changes
   useEffect(() => {
     if (!organizationId) return
-    
-    // Only reload if we have valid date values
-    const shouldReload = filterType === 'month' 
-      ? (fromMonth && toMonth)
-      : (fromDate && toDate)
-    
-    if (!shouldReload) return
-    
-    const timer = setTimeout(() => {
-      loadData()
-    }, 500) // 500ms debounce to allow date picker to complete
-    
-    return () => clearTimeout(timer)
-  }, [organizationId, filterType, fromMonth, toMonth, fromDate, toDate])
+    loadData()
+  }, [organizationId]) // Only reload when organizationId changes
 
   const loadData = async () => {
     if (!organizationId) return
@@ -79,13 +68,26 @@ export default function DashboardPage() {
       setLoading(true)
       setError('')
 
+      // When using month filter, calculate date range from months
+      // When using date range filter, use the provided dates
+      let effectiveFromDate = fromDate
+      let effectiveToDate = toDate
+      
+      if (filterType === 'month') {
+        // Calculate date range from month selections
+        const fromMonthStart = parseISO(fromMonth + '-01')
+        const toMonthEnd = new Date(parseISO(toMonth + '-01').getFullYear(), parseISO(toMonth + '-01').getMonth() + 1, 0)
+        effectiveFromDate = format(startOfDay(fromMonthStart), 'yyyy-MM-dd')
+        effectiveToDate = format(endOfDay(toMonthEnd), 'yyyy-MM-dd')
+      }
+
       // Use consolidated endpoint - single API call for all data
       const dashboardData = await getDashboardData(
         organizationId,
         fromMonth,
         toMonth,
-        fromDate,
-        toDate
+        effectiveFromDate,
+        effectiveToDate
       )
 
       setOrgMonthlyData(dashboardData.organization_monthly_usage)
@@ -228,8 +230,9 @@ export default function DashboardPage() {
   return (
     <>
       <Navbar organizationName={organizationName || ''} onLogout={logout} />
-      <Box sx={{ mx: '20px', my: '20px', pt: '64px', minHeight: '100vh', backgroundColor: '#F8FAFC' }}>
+      <Box sx={{ mx: '20px', my: '20px', pt: '64px', minHeight: '100vh', backgroundColor: '#F7E5BB' }}>
         <Container maxWidth="xl" sx={{ p: '24px' }}>
+          <ClipboardPaper sx={{ p: 4 }}>
         {error && (
           <Alert 
             severity="error" 
@@ -256,10 +259,10 @@ export default function DashboardPage() {
         )}
 
         {/* Toolbar with Filters and Currency Toggle */}
-        <Paper sx={{ p: 1.5, mb: 2, backgroundColor: '#F9FAFB' }}>
+        <Box sx={{ p: 1.5, mb: 2, backgroundColor: 'rgba(249, 250, 251, 0.7)', borderRadius: 1 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1.5 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexWrap: 'wrap', flex: 1 }}>
-              <Typography variant="body2" sx={{ fontSize: '1rem', color: '#6B7280', fontWeight: 700 }}>
+              <Typography variant="body2" className="handwriting" sx={{ fontSize: '1rem', color: '#6B7280', fontWeight: 700 }}>
                 Filter by:
               </Typography>
               <FormControl size="small" sx={{ minWidth: 140 }}>
@@ -267,10 +270,10 @@ export default function DashboardPage() {
                   value={filterType}
                   onChange={(e) => setFilterType(e.target.value as 'month' | 'dateRange')}
                   displayEmpty
-                  sx={{ fontSize: '0.8rem', backgroundColor: 'white' }}
+                  sx={{ fontSize: '0.8rem', backgroundColor: 'white', fontFamily: '"Courier Prime", monospace' }}
                 >
-                  <MenuItem value="month" sx={{ fontSize: '0.8rem' }}>By Month</MenuItem>
-                  <MenuItem value="dateRange" sx={{ fontSize: '0.8rem' }}>By Date Range</MenuItem>
+                  <MenuItem value="month" sx={{ fontSize: '0.8rem', fontFamily: '"Courier Prime", monospace' }}>By Month</MenuItem>
+                  <MenuItem value="dateRange" sx={{ fontSize: '0.8rem', fontFamily: '"Courier Prime", monospace' }}>By Date Range</MenuItem>
                 </Select>
               </FormControl>
 
@@ -294,10 +297,12 @@ export default function DashboardPage() {
                       backgroundColor: 'white',
                       '& .MuiInputBase-input': { 
                         fontSize: '0.8rem',
-                        cursor: 'pointer'
+                        cursor: 'pointer',
+                        fontFamily: '"Courier Prime", monospace',
                       },
                       '& .MuiInputLabel-root': {
-                        fontSize: '0.8rem'
+                        fontSize: '0.8rem',
+                        fontFamily: '"Courier Prime", monospace',
                       },
                       '& .MuiOutlinedInput-root': {
                         '& fieldset': {
@@ -331,10 +336,12 @@ export default function DashboardPage() {
                       backgroundColor: 'white',
                       '& .MuiInputBase-input': { 
                         fontSize: '0.8rem',
-                        cursor: 'pointer'
+                        cursor: 'pointer',
+                        fontFamily: '"Courier Prime", monospace',
                       },
                       '& .MuiInputLabel-root': {
-                        fontSize: '0.8rem'
+                        fontSize: '0.8rem',
+                        fontFamily: '"Courier Prime", monospace',
                       },
                       '& .MuiOutlinedInput-root': {
                         '& fieldset': {
@@ -371,10 +378,12 @@ export default function DashboardPage() {
                       backgroundColor: 'white',
                       '& .MuiInputBase-input': { 
                         fontSize: '0.8rem',
-                        cursor: 'pointer'
+                        cursor: 'pointer',
+                        fontFamily: '"Courier Prime", monospace',
                       },
                       '& .MuiInputLabel-root': {
-                        fontSize: '0.8rem'
+                        fontSize: '0.8rem',
+                        fontFamily: '"Courier Prime", monospace',
                       },
                       '& .MuiOutlinedInput-root': {
                         '& fieldset': {
@@ -408,10 +417,12 @@ export default function DashboardPage() {
                       backgroundColor: 'white',
                       '& .MuiInputBase-input': { 
                         fontSize: '0.8rem',
-                        cursor: 'pointer'
+                        cursor: 'pointer',
+                        fontFamily: '"Courier Prime", monospace',
                       },
                       '& .MuiInputLabel-root': {
-                        fontSize: '0.8rem'
+                        fontSize: '0.8rem',
+                        fontFamily: '"Courier Prime", monospace',
                       },
                       '& .MuiOutlinedInput-root': {
                         '& fieldset': {
@@ -446,7 +457,7 @@ export default function DashboardPage() {
             </Box>
 
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <Typography variant="body2" sx={{ fontSize: '0.8rem', color: '#6B7280' }}>
+              <Typography variant="body2" className="handwriting" sx={{ fontSize: '0.8rem', color: '#6B7280' }}>
                 Currency:
               </Typography>
               <ToggleButtonGroup
@@ -462,13 +473,19 @@ export default function DashboardPage() {
                     px: 1.5,
                     py: 0.5,
                     fontSize: '0.75rem',
-                    border: '1px solid rgba(0, 0, 0, 0.12)',
-                    backgroundColor: 'white',
+                    fontFamily: '"Courier Prime", monospace',
+                    border: '1px solid rgba(0, 0, 0, 0.2)',
+                    backgroundColor: '#fdfbf7',
+                    boxShadow: '0 1px 2px rgba(0, 0, 0, 0.1)',
+                    '&:hover': {
+                      backgroundColor: '#f5f3f0',
+                    },
                     '&.Mui-selected': {
-                      backgroundColor: '#1976d2',
-                      color: 'white',
+                      backgroundColor: '#1a237e',
+                      color: '#fdfbf7',
+                      boxShadow: 'inset 0 2px 4px rgba(0, 0, 0, 0.2)',
                       '&:hover': {
-                        backgroundColor: '#1565c0',
+                        backgroundColor: '#283593',
                       },
                     },
                   },
@@ -482,8 +499,33 @@ export default function DashboardPage() {
                 </ToggleButton>
               </ToggleButtonGroup>
             </Box>
+
+            {/* Apply Filters Button */}
+            <Button
+              variant="contained"
+              startIcon={<Search />}
+              onClick={loadData}
+              size="small"
+              sx={{
+                backgroundColor: '#2c3e50',
+                color: '#fdfbf7',
+                fontFamily: '"Courier Prime", monospace',
+                textTransform: 'none',
+                boxShadow: '0 4px 0 #1a252f',
+                transition: 'transform 0.1s ease-out, box-shadow 0.1s ease-out',
+                '&:active': {
+                  transform: 'translateY(2px)',
+                  boxShadow: '0 2px 0 #1a252f',
+                },
+                '&:hover': {
+                  backgroundColor: '#1a252f',
+                },
+              }}
+            >
+              Apply Filters
+            </Button>
           </Box>
-        </Paper>
+        </Box>
 
         {/* Summary Cards - 4 Column Grid */}
         <Grid container spacing={2} sx={{ mb: 2 }}>
@@ -529,7 +571,24 @@ export default function DashboardPage() {
           <Grid item xs={12} sm={6} md={3}>
             <StatCard
               title="Most Used Model"
-              value={summary.mostUsedModel.replace('gemini-2.5-', '').replace('-', ' ').toUpperCase()}
+              value={
+                <Box
+                  component="span"
+                  className={summary.mostUsedModel.includes('pro') ? 'stamp' : ''}
+                  sx={{
+                    fontFamily: summary.mostUsedModel.includes('pro') 
+                      ? '"Black Ops One", cursive' 
+                      : '"Courier Prime", monospace',
+                    ...(summary.mostUsedModel.includes('pro') && {
+                      transform: 'rotate(-2deg)',
+                      display: 'inline-block',
+                      opacity: 0.9,
+                    }),
+                  }}
+                >
+                  {summary.mostUsedModel.replace('gemini-2.5-', '').replace('-', ' ').toUpperCase()}
+                </Box>
+              }
               icon={<Memory />}
               color="secondary"
             />
@@ -547,13 +606,13 @@ export default function DashboardPage() {
         {/* Charts */}
         <Grid container spacing={2} sx={{ mb: 2 }}>
           <Grid item xs={12}>
-            <Paper sx={{ p: 2, boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1)', backgroundColor: '#FFFFFF' }}>
+            <Box sx={{ p: 2, backgroundColor: 'transparent' }}>
               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2, flexWrap: 'wrap', gap: 1.5 }}>
                 <Box>
-                  <Typography variant="h6" sx={{ fontSize: '1rem', fontWeight: 600, color: '#111827', mb: 0.5 }}>
+                  <Typography variant="h6" className="handwriting" sx={{ fontSize: '1.2rem', color: '#111827', mb: 0.5 }}>
                     Daily Usage
                   </Typography>
-                  <Typography variant="caption" sx={{ fontSize: '0.75rem', color: '#6B7280' }}>
+                  <Typography variant="caption" className="typewriter" sx={{ fontSize: '0.75rem', color: '#6B7280' }}>
                     {chartDateRange}
                   </Typography>
                 </Box>
@@ -569,13 +628,19 @@ export default function DashboardPage() {
                         px: 1.5,
                         py: 0.5,
                         fontSize: '0.75rem',
-                        border: '1px solid rgba(0, 0, 0, 0.12)',
-                        backgroundColor: 'white',
+                        fontFamily: '"Courier Prime", monospace',
+                        border: '1px solid rgba(0, 0, 0, 0.2)',
+                        backgroundColor: '#fdfbf7',
+                        boxShadow: '0 1px 2px rgba(0, 0, 0, 0.1)',
+                        '&:hover': {
+                          backgroundColor: '#f5f3f0',
+                        },
                         '&.Mui-selected': {
-                          backgroundColor: '#1976d2',
-                          color: 'white',
+                          backgroundColor: '#1a237e',
+                          color: '#fdfbf7',
+                          boxShadow: 'inset 0 2px 4px rgba(0, 0, 0, 0.2)',
                           '&:hover': {
-                            backgroundColor: '#1565c0',
+                            backgroundColor: '#283593',
                           },
                         },
                       },
@@ -595,12 +660,12 @@ export default function DashboardPage() {
               ) : (
                 <UsageGraph data={chartDailyData} type="cost" currency={costCurrency} />
               )}
-            </Paper>
+            </Box>
           </Grid>
         </Grid>
 
         {/* Doctor Usage Table */}
-        <Paper sx={{ p: 3, backgroundColor: '#FFFFFF' }}>
+        <Box sx={{ p: 3, backgroundColor: 'transparent' }}>
           <DoctorTable 
             monthlyData={doctorMonthlyData.filter((item) => {
               if (modelFilter === 'all') return true
@@ -611,7 +676,8 @@ export default function DashboardPage() {
               return item.model_used === modelFilter
             })} 
           />
-        </Paper>
+        </Box>
+          </ClipboardPaper>
         </Container>
       </Box>
     </>

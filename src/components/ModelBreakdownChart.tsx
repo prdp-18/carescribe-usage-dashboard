@@ -1,3 +1,4 @@
+import { Box } from '@mui/material'
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recharts'
 import { OrganizationUsage } from '@/types/BillingTypes'
 import { calculateCost } from '@/services/costCalculator'
@@ -33,26 +34,51 @@ export default function ModelBreakdownChart({ data, type, currency = 'INR' }: Mo
   }))
 
   return (
-    <ResponsiveContainer width="100%" height={180}>
-      <PieChart>
-        <Pie
-          data={chartData}
-          cx="50%"
-          cy="50%"
-          labelLine={false}
-          label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
-          outerRadius={60}
-          fill="#8884d8"
-          dataKey="value"
-        >
-          {chartData.map((_entry, index) => (
-            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-          ))}
-        </Pie>
-        <Tooltip contentStyle={{ fontSize: '12px', padding: '8px' }} />
-        <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '5px' }} />
-      </PieChart>
-    </ResponsiveContainer>
+    <Box
+      sx={{
+        width: '100%',
+        height: '180px',
+        position: 'relative',
+        backgroundColor: '#fdfbf7',
+        borderRadius: 1,
+        padding: 1,
+      }}
+    >
+      <ResponsiveContainer width="100%" height="100%">
+        <PieChart>
+          <Pie
+            data={chartData}
+            cx="50%"
+            cy="50%"
+            labelLine={false}
+            label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
+            outerRadius={60}
+            fill="#8884d8"
+            dataKey="value"
+          >
+            {chartData.map((_entry, index) => (
+              <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+            ))}
+          </Pie>
+          <Tooltip 
+            contentStyle={{ 
+              fontSize: '12px', 
+              padding: '8px',
+              fontFamily: '"Courier Prime", monospace',
+              backgroundColor: '#fdfbf7',
+              border: '1px solid #ccc',
+            }} 
+          />
+          <Legend 
+            wrapperStyle={{ 
+              fontSize: '11px', 
+              paddingTop: '5px',
+              fontFamily: '"Courier Prime", monospace',
+            }} 
+          />
+        </PieChart>
+      </ResponsiveContainer>
+    </Box>
   )
 }
 

@@ -4,7 +4,7 @@ import { ReactNode, cloneElement, isValidElement } from 'react'
 interface StatCardProps {
   title: string
   subtitle?: string
-  value: string | number
+  value: string | number | ReactNode
   icon: ReactNode
   color?: 'primary' | 'secondary' | 'error' | 'warning' | 'info' | 'success'
 }
@@ -20,8 +20,21 @@ export default function StatCard({
   const iconColor = theme.palette[color]?.main || theme.palette.primary.main
   const backgroundColor = theme.palette[color]?.main || theme.palette.primary.main
 
+  // Hand-drawn box style for wobbly, imperfect look
+  const handDrawnBoxStyle = {
+    border: '2px solid #2c3e50',
+    // This creates the "hand-drawn" wobbly shape effect
+    borderRadius: '255px 15px 225px 15px / 15px 225px 15px 255px',
+    backgroundColor: '#fdfbf7',
+    boxShadow: 'none',
+    position: 'relative' as const,
+  }
+
   return (
-    <Card sx={{ height: '100%', boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1)', backgroundColor: '#FFFFFF' }}>
+    <Card sx={{ 
+      height: '100%', 
+      ...handDrawnBoxStyle,
+    }}>
       <CardContent sx={{ p: 2, position: 'relative', '&:last-child': { pb: 2 } }}>
         <Box
           sx={{
@@ -62,15 +75,44 @@ export default function StatCard({
             : icon}
         </Box>
         <Box sx={{ pr: 5 }}>
-          <Typography sx={{ fontSize: '0.95rem', color: '#6B7280', lineHeight: 1.3, display: 'block', mb: 0.5, fontWeight: 500 }}>
+          <Typography 
+            className="handwriting"
+            sx={{ 
+              fontSize: '0.95rem', 
+              color: '#6B7280', 
+              lineHeight: 1.3, 
+              display: 'block', 
+              mb: 0.5, 
+              fontWeight: 500 
+            }}
+          >
             {title}
           </Typography>
           {subtitle && (
-            <Typography sx={{ fontSize: '0.85rem', color: '#9CA3AF', lineHeight: 1.3, display: 'block', mb: 1 }}>
+            <Typography 
+              className="typewriter"
+              sx={{ 
+                fontSize: '0.85rem', 
+                color: '#9CA3AF', 
+                lineHeight: 1.3, 
+                display: 'block', 
+                mb: 1 
+              }}
+            >
               {subtitle}
             </Typography>
           )}
-          <Typography variant="h6" component="div" color={`${color}.main`} sx={{ fontSize: '1.5rem', fontWeight: 700, lineHeight: 1.2 }}>
+          <Typography 
+            variant="h6" 
+            component="div" 
+            className="typewriter"
+            color={`${color}.main`} 
+            sx={{ 
+              fontSize: '1.5rem', 
+              fontWeight: 700, 
+              lineHeight: 1.2 
+            }}
+          >
             {value}
           </Typography>
         </Box>

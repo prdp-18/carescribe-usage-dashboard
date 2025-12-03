@@ -311,7 +311,7 @@ export default function DoctorTable({ monthlyData, dailyData }: DoctorTableProps
         flexWrap: 'nowrap'
       }}>
         {/* Title */}
-        <Typography variant="h6" sx={{ fontSize: '1rem', fontWeight: 600, color: '#111827', flexShrink: 0 }}>
+        <Typography variant="h6" className="handwriting" sx={{ fontSize: '1rem', fontWeight: 600, color: '#111827', flexShrink: 0 }}>
           Doctor Usage
         </Typography>
         
@@ -572,6 +572,7 @@ export default function DoctorTable({ monthlyData, dailyData }: DoctorTableProps
                   py: 1,
                   backgroundColor: '#F9FAFB',
                   borderBottom: '2px solid #E5E7EB',
+                  fontFamily: '"Courier Prime", monospace',
                 }}>
                   Month
                 </TableCell>
@@ -582,6 +583,7 @@ export default function DoctorTable({ monthlyData, dailyData }: DoctorTableProps
                 py: 1,
                 backgroundColor: '#F9FAFB',
                 borderBottom: '2px solid #E5E7EB',
+                fontFamily: '"Courier Prime", monospace',
               }} align="right">
                 Tokens Used
               </TableCell>
@@ -591,6 +593,7 @@ export default function DoctorTable({ monthlyData, dailyData }: DoctorTableProps
                 py: 1,
                 backgroundColor: '#F9FAFB',
                 borderBottom: '2px solid #E5E7EB',
+                fontFamily: '"Courier Prime", monospace',
               }} align="right">
                 Cost (USD)
               </TableCell>
@@ -600,6 +603,7 @@ export default function DoctorTable({ monthlyData, dailyData }: DoctorTableProps
                 py: 1,
                 backgroundColor: '#F9FAFB',
                 borderBottom: '2px solid #E5E7EB',
+                fontFamily: '"Courier Prime", monospace',
               }} align="right">
                 Cost (INR)
               </TableCell>
@@ -609,6 +613,7 @@ export default function DoctorTable({ monthlyData, dailyData }: DoctorTableProps
                 py: 1,
                 backgroundColor: '#F9FAFB',
                 borderBottom: '2px solid #E5E7EB',
+                fontFamily: '"Courier Prime", monospace',
               }} align="right">
                 Patients
               </TableCell>
@@ -618,6 +623,7 @@ export default function DoctorTable({ monthlyData, dailyData }: DoctorTableProps
                 py: 1,
                 backgroundColor: '#F9FAFB',
                 borderBottom: '2px solid #E5E7EB',
+                fontFamily: '"Courier Prime", monospace',
               }}>
                 Models
               </TableCell>
@@ -661,7 +667,7 @@ export default function DoctorTable({ monthlyData, dailyData }: DoctorTableProps
                     }}
                   >
                     <TableCell sx={{ 
-                      fontFamily: 'monospace', 
+                      fontFamily: '"Courier Prime", monospace', 
                       fontSize: '0.75rem', 
                       py: 1.5,
                       border: 'none',
@@ -673,6 +679,7 @@ export default function DoctorTable({ monthlyData, dailyData }: DoctorTableProps
                       py: 1.5,
                       fontWeight: 500,
                       border: 'none',
+                      fontFamily: '"Courier Prime", monospace',
                     }}>
                       {doctor.doctor_name || getDoctorName(doctor.doctor_id) || `Doctor ${doctor.doctor_id}`}
                     </TableCell>
@@ -681,6 +688,7 @@ export default function DoctorTable({ monthlyData, dailyData }: DoctorTableProps
                         fontSize: '0.8rem', 
                         py: 1.5,
                         border: 'none',
+                        fontFamily: '"Courier Prime", monospace',
                       }}>
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                           <span>{format(parseISO(doctor.month + '-01'), 'MMM yyyy')}</span>
@@ -689,7 +697,7 @@ export default function DoctorTable({ monthlyData, dailyData }: DoctorTableProps
                               label="Current" 
                               size="small" 
                               color="primary" 
-                              sx={{ height: 20, fontSize: '0.65rem', py: 0 }}
+                              sx={{ height: 20, fontSize: '0.65rem', py: 0, fontFamily: '"Courier Prime", monospace' }}
                             />
                           )}
                         </Box>
@@ -699,6 +707,7 @@ export default function DoctorTable({ monthlyData, dailyData }: DoctorTableProps
                       fontSize: '0.8rem', 
                       py: 1.5,
                       border: 'none',
+                      fontFamily: '"Courier Prime", monospace',
                     }} align="right">
                       {formatNumber(doctor.total_tokens)}
                     </TableCell>
@@ -706,6 +715,7 @@ export default function DoctorTable({ monthlyData, dailyData }: DoctorTableProps
                       fontSize: '0.8rem', 
                       py: 1.5,
                       border: 'none',
+                      fontFamily: '"Courier Prime", monospace',
                     }} align="right">
                       {formatCurrency(doctor.cost_usd, 'USD')}
                     </TableCell>
@@ -713,6 +723,7 @@ export default function DoctorTable({ monthlyData, dailyData }: DoctorTableProps
                       fontSize: '0.8rem', 
                       py: 1.5,
                       border: 'none',
+                      fontFamily: '"Courier Prime", monospace',
                     }} align="right">
                       {formatCurrency(doctor.cost_inr, 'INR')}
                     </TableCell>
@@ -720,6 +731,7 @@ export default function DoctorTable({ monthlyData, dailyData }: DoctorTableProps
                       fontSize: '0.8rem', 
                       py: 1.5,
                       border: 'none',
+                      fontFamily: '"Courier Prime", monospace',
                     }} align="right">
                       {formatNumber(doctor.usage_count)}
                     </TableCell>
@@ -729,16 +741,28 @@ export default function DoctorTable({ monthlyData, dailyData }: DoctorTableProps
                       border: 'none',
                     }}>
                       <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
-                        {Array.from(doctor.models).map((model) => (
-                          <Chip
-                            key={model}
-                            label={model.replace('gemini-2.5-', '').replace('-', ' ')}
-                            size="small"
-                            color="primary"
-                            variant="outlined"
-                            sx={{ height: 22, fontSize: '0.7rem' }}
-                          />
-                        ))}
+                        {Array.from(doctor.models).map((model) => {
+                          const isPro = model.includes('pro')
+                          return (
+                            <Chip
+                              key={model}
+                              label={model.replace('gemini-2.5-', '').replace('-', ' ').toUpperCase()}
+                              size="small"
+                              color="primary"
+                              variant="outlined"
+                              className={isPro ? 'stamp' : ''}
+                              sx={{ 
+                                height: 22, 
+                                fontSize: '0.7rem',
+                                fontFamily: isPro ? '"Black Ops One", cursive' : '"Courier Prime", monospace',
+                                ...(isPro && {
+                                  transform: 'rotate(-2deg)',
+                                  opacity: 0.9,
+                                }),
+                              }}
+                            />
+                          )
+                        })}
                       </Box>
                     </TableCell>
                   </TableRow>
