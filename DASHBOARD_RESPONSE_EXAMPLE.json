@@ -1,0 +1,133 @@
+{
+  "organization_monthly_usage": [
+    {
+      "organization_id": "8",
+      "total_tokens": 5000000,
+      "input_tokens": 3500000,
+      "output_tokens": 1500000,
+      "usage_count": 100,
+      "model_used": "gemini-2.5-pro",
+      "month": "2025-10"
+    },
+    {
+      "organization_id": "8",
+      "total_tokens": 3000000,
+      "input_tokens": 2100000,
+      "output_tokens": 900000,
+      "usage_count": 80,
+      "model_used": "gemini-2.5-flash",
+      "month": "2025-10"
+    },
+    {
+      "organization_id": "8",
+      "total_tokens": 6000000,
+      "input_tokens": 4200000,
+      "output_tokens": 1800000,
+      "usage_count": 120,
+      "model_used": "gemini-2.5-pro",
+      "month": "2025-11"
+    }
+  ],
+  "organization_daily_usage": [
+    {
+      "organization_id": "8",
+      "total_tokens": 150000,
+      "input_tokens": 105000,
+      "output_tokens": 45000,
+      "usage_count": 10,
+      "model_used": "gemini-2.5-pro",
+      "date": "2025-11-01"
+    },
+    {
+      "organization_id": "8",
+      "total_tokens": 200000,
+      "input_tokens": 140000,
+      "output_tokens": 60000,
+      "usage_count": 15,
+      "model_used": "gemini-2.5-flash",
+      "date": "2025-11-01"
+    },
+    {
+      "organization_id": "8",
+      "total_tokens": 180000,
+      "input_tokens": 126000,
+      "output_tokens": 54000,
+      "usage_count": 12,
+      "model_used": "gemini-2.5-pro",
+      "date": "2025-11-02"
+    }
+  ],
+  "doctor_monthly_usage": [
+    {
+      "organization_id": "8",
+      "doctor_id": "139",
+      "doctor_name": "Dr Senthil M",
+      "total_tokens": 800000,
+      "input_tokens": 560000,
+      "output_tokens": 240000,
+      "usage_count": 20,
+      "model_used": "gemini-2.5-pro",
+      "month": "2025-10"
+    },
+    {
+      "organization_id": "8",
+      "doctor_id": "139",
+      "doctor_name": "Dr Senthil M",
+      "total_tokens": 600000,
+      "input_tokens": 420000,
+      "output_tokens": 180000,
+      "usage_count": 15,
+      "model_used": "gemini-2.5-flash",
+      "month": "2025-10"
+    },
+    {
+      "organization_id": "8",
+      "doctor_id": "140",
+      "doctor_name": "Dr Priya S",
+      "total_tokens": 500000,
+      "input_tokens": 350000,
+      "output_tokens": 150000,
+      "usage_count": 12,
+      "model_used": "gemini-2.5-pro",
+      "month": "2025-10"
+    }
+  ],
+  "doctor_daily_usage": [
+    {
+      "organization_id": "8",
+      "doctor_id": "139",
+      "doctor_name": "Dr Senthil M",
+      "total_tokens": 25000,
+      "input_tokens": 17500,
+      "output_tokens": 7500,
+      "usage_count": 2,
+      "model_used": "gemini-2.5-pro",
+      "date": "2025-11-01"
+    },
+    {
+      "organization_id": "8",
+      "doctor_id": "139",
+      "doctor_name": "Dr Senthil M",
+      "total_tokens": 30000,
+      "input_tokens": 21000,
+      "output_tokens": 9000,
+      "usage_count": 3,
+      "model_used": "gemini-2.5-flash",
+      "date": "2025-11-01"
+    },
+    {
+      "organization_id": "8",
+      "doctor_id": "140",
+      "doctor_name": "Dr Priya S",
+      "total_tokens": 20000,
+      "input_tokens": 14000,
+      "output_tokens": 6000,
+      "usage_count": 1,
+      "model_used": "gemini-2.5-pro",
+      "date": "2025-11-01"
+    }
+  ]
+}
+
+
+

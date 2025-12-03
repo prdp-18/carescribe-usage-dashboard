@@ -1,0 +1,1 @@
+gcloud builds submit --config cloudbuild.yaml --gcs-source-staging-dir=gs://medscribe-build-scratchpad/source

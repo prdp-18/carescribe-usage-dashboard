@@ -1,0 +1,26 @@
+steps:
+  # Step 1: Build Docker image
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      [
+        "build",
+        "-t",
+        "us-central1-docker.pkg.dev/centered-cursor-392711/medscribe-app/usagedashboard/fr:0.3",
+        ".",
+      ]
+
+  # Step 2: Authenticate Docker to push to Artifact Registry
+  - name: "gcr.io/cloud-builders/gcloud"
+    args: ["auth", "configure-docker", "us-west1-docker.pkg.dev"]
+
+  # Step 3: Push Docker image to Artifact Registry
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      [
+        "push",
+        "us-central1-docker.pkg.dev/centered-cursor-392711/medscribe-app/usagedashboard/fr:0.3",
+      ]
+
+logsBucket: 'gs://medscribe-build-scratchpad/logs'
+options:
+  logging: GCS_ONLY
